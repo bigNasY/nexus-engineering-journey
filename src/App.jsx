@@ -57,6 +57,8 @@ const disciplines = [
   { title: 'Software development', icon: Code2, note: 'Designing programs and systems that solve real problems.' },
 ]
 
+const routePath = 'M105 218 H132 L148 202 V174 L160 162 H194 L206 150 V132 L236 102 H260 H286 L300 116 V136 L314 150 H348 L360 162 V182 L396 218 H450 H476 L492 202 V182 L512 162 H550 L566 146 V128 L591 103 H640 H660 L676 119 V137 L694 155 H730 L746 171 V191 L773 218 H830 H850 L866 202 V179 L890 155 H922 L938 139 V121 H960'
+
 function readPage() {
   const id = window.location.pathname.match(/^\/journey\/([^/]+)/)?.[1]
   return milestones.some((item) => item.id === id) ? id : 'overview'
@@ -173,9 +175,9 @@ function JourneyAtlas({ selectedId, onSelect, activeIndex }) {
       <svg className="map-depth" viewBox="0 0 1000 310" preserveAspectRatio="none" aria-hidden="true">
         <defs><linearGradient id="stem" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#80eaff" stopOpacity=".65"/><stop offset="1" stopColor="#80eaff" stopOpacity=".04"/></linearGradient><linearGradient id="route" x1="0" x2="1"><stop stopColor="#71a7ff"/><stop offset=".48" stopColor="#59e1f1"/><stop offset="1" stopColor="#f39dcd"/></linearGradient></defs>
         <g className="platforms">{milestones.map((item, index) => { const x = [105, 260, 450, 640, 830][index]; const floor = item.mapY + 49; return <g key={item.id} className={`platform-package package-${item.color}`}><ellipse className="platform-shadow" cx={x} cy={floor + 8} rx="38" ry="9"/><rect className="package-side" x={x - 34} y={floor - 11} width="68" height="21" rx="4"/><rect className="package-top" x={x - 32} y={floor - 16} width="64" height="20" rx="3"/><rect className="package-die" x={x - 19} y={floor - 11} width="38" height="10" rx="1.5"/><path className="package-pins" d={`M${x-25} ${floor-16} v-4 h5 M${x-10} ${floor-16} v-4 h5 M${x+5} ${floor-16} v-4 h5 M${x+20} ${floor-16} v-4 h5 M${x-25} ${floor+4} v4 h5 M${x-10} ${floor+4} v4 h5 M${x+5} ${floor+4} v4 h5 M${x+20} ${floor+4} v4 h5`}/><path className="depth-stem" d={`M${x} ${item.mapY + 19} L${x} ${floor - 5}`} stroke="url(#stem)"/><circle className="stem-pin" cx={x} cy={floor - 5} r="2"/></g> })}</g>
-        <path className="route-base" d="M105 218 C165 218 163 102 260 102 S359 218 450 218 S545 103 640 103 S746 218 830 218 S914 121 960 121" />
-        <path className="route-progress" pathLength="100" style={{ strokeDasharray: `${(activeIndex / 4) * 100} 100` }} d="M105 218 C165 218 163 102 260 102 S359 218 450 218 S545 103 640 103 S746 218 830 218 S914 121 960 121" />
-        <circle className="route-beacon" r="3"><animateMotion dur="8s" repeatCount="indefinite" path="M105 218 C165 218 163 102 260 102 S359 218 450 218 S545 103 640 103 S746 218 830 218 S914 121 960 121" /></circle>
+        <path className="route-base" d={routePath} />
+        <path className="route-progress" pathLength="100" style={{ strokeDasharray: `${(activeIndex / 4) * 100} 100` }} d={routePath} />
+        <circle className="route-beacon" r="3"><animateMotion dur="8s" repeatCount="indefinite" path={routePath} /></circle>
       </svg>
       <div className="board-mark"><Cpu size={13}/><span>CONTROLLER</span><b>CE-01</b></div>
       <div className="map-dest-label"><span>DESTINATION VECTOR</span><b>MY FUTURE</b><ArrowUpRight size={14} /></div>
