@@ -9,7 +9,7 @@ import {
 
 const milestones = [
   {
-    id: 'origin', number: '01', name: 'Origin', subtitle: 'Where it started', period: 'THEN',
+    id: 'origin', number: '01', name: 'Origin', subtitle: 'Where I Started', period: 'THEN',
     icon: Lightbulb, color: 'blue', mapY: 218,
     intro: 'I chose to pursue engineering because I’ve always known that I was going to make things. The feeling that comes after finishing a project I’ve put hours into (like this one) is one I will never stop chasing. Beyond that, engineering is what will provide me with the ability to impact others’ lives, and improve them. This semester, I’ve gotten to explore aspects of engineering in class as well as participate in more rigorous environments through research, and through it all my love for engineering has only grown. So, overall, my engineering vision hasn’t changed, and my experiences in engineering classes this semester have only reinforced it.',
     tags: ['Motivation', 'EGR 101 reflection', 'Problem solving'], section: 'HOW HAS MY VISION CHANGED?',
@@ -17,7 +17,7 @@ const milestones = [
     signal: 'Since I was a kid, I’ve loved making things.',
   },
   {
-    id: 'exploration', number: '02', name: 'Exploration', subtitle: 'Finding my direction', period: 'NOW',
+    id: 'exploration', number: '02', name: 'Exploration', subtitle: 'Why CPE?', period: 'NOW',
     icon: CircuitBoard, color: 'violet', mapY: 102,
     intro: 'Computer engineering is the most exciting prospect for me to explore my passion while being able to make an impact. The overlap between hardware and software allows computer engineering to be an incredibly diverse field, and many of the sects interest me. Embedded systems being one of the coolest, since I’ve been using microcontrollers I am very interested in learning about their architecture, how they work, and how they can impact the future.This aligns with my goals because I want to work to bring computing power to be smaller, faster, and cheaper so that important technologies can be accessed by more people. ',
     tags: ['Computer engineering', 'Hardware + software', 'Embedded systems'], section: 'WHY CME?',
@@ -25,7 +25,7 @@ const milestones = [
     signal: 'Computer engineering is where I find the coolest parts of computation.',
   },
   {
-    id: 'development', number: '03', name: 'Development', subtitle: 'Building my foundation', period: 'NEXT',
+    id: 'development', number: '03', name: 'Development', subtitle: 'Traits of a Successful Student', period: 'NEXT',
     icon: Cpu, color: 'cyan', mapY: 218,
     intro: 'To be successful in computer engineering, I know I will have to dedicate myself to the process of learning, and it has to be hands-on. I’ve always been good at learning the theory behind things, especially in areas like physics, but to become a strong computer engineer I will have to go hands-on and learn through my own experiences (mainly mistakes) to build the intuition and knowledge required to make an impact Successful students in computer engineering know how to learn from their mistakes and keep the motivation up to come out the other side with products they can be proud of.Thus far through the semester I’ve already gotten some opportunity to learn through experience, and I know that they will only get more challenging. So, I have to remember to keep my growth mindset and make sure I always know why I keep going. There are several ways to see success in the end, but as I define it I want to have some interesting and novel projects I can call my own to confidently say I know what it is like to be a computer engineer.',
     tags: ['Technical skills', 'Academic growth', 'Projects + teamwork'], section: 'MY DEVELOPMENT PLAN',
@@ -33,7 +33,7 @@ const milestones = [
     signal: 'What does a successful computer engineering student look like?',
   },
   {
-    id: 'deployment', number: '04', name: 'Deployment', subtitle: 'Entering the profession', period: 'AFTER GRAD',
+    id: 'deployment', number: '04', name: 'Deployment', subtitle: 'Post-Graduation', period: 'AFTER GRAD',
     icon: BriefcaseBusiness, color: 'amber', mapY: 103,
     intro: 'There are several ways to be a successful computer engineer, but at their core they all involve making a real difference in the field. I want to make a difference by contributing to real, novel research regarding something in the field (while I like the prospect of embedded systems, who’s to say what I will end up doing). Upon graduation, I hope to be going off to graduate school with the aim of getting a PhD ultimately. I want to find somewhere where interesting work is being done that I can contribute to. ',
     tags: ['First role', 'Team + industry', 'Meaningful work'], section: 'MY FIRST POST-GRAD MILESTONES',
@@ -125,7 +125,7 @@ function App() {
           <div className="side-bottom">
             <div className="progress-label"><span>{page === 'overview' ? 'MAP OVERVIEW' : 'CURRENT STAGE'}</span><b>{page === 'overview' ? '05' : `${String(activeIndex + 1).padStart(2, '0')} / 05`}</b></div>
             <div className="progress-track"><span style={{ width: `${page === 'overview' ? 100 : (activeIndex + 1) * 20}%` }} /></div>
-            <p>{page === 'overview' ? 'Five stages. One evolving direction.' : current.subtitle}</p>
+            <p>{page === 'overview' ? 'Five stages' : current.subtitle}</p>
           </div>
         </aside>
 
@@ -140,7 +140,7 @@ function App() {
 
           {page === 'overview' ? <JourneyAtlas selectedId={mapSelection} onSelect={openMilestone} activeIndex={milestones.findIndex((item) => item.id === mapSelection)} /> : <MilestonePage current={current} activeIndex={activeIndex} onNavigate={navigateTo} discipline={discipline} setDiscipline={setDiscipline} />}
 
-          <footer className="page-footer"><span>NEXUS <i>·</i> PERSONAL CAREER NAVIGATION</span><span>DESIGNED TO EVOLVE <span className="footer-cross">✳</span></span></footer>
+          <footer className="page-footer"><span>NEXUS <i>·</i> CAREER</span><span>EVOLUTION<span className="footer-cross">✳</span></span></footer>
         </main>
       </div>
     </div>
@@ -180,7 +180,7 @@ function JourneyAtlas({ selectedId, onSelect, activeIndex }) {
         <circle className="route-beacon" r="3"><animateMotion dur="8s" repeatCount="indefinite" path={routePath} /></circle>
       </svg>
       <div className="board-mark"><Cpu size={13}/><span>CONTROLLER</span><b>CE-01</b></div>
-      <div className="map-dest-label"><span>DESTINATION VECTOR</span><b>MY FUTURE</b><ArrowUpRight size={14} /></div>
+      <div className="map-dest-label"><span>DESTINATION</span><b>FUTURE</b><ArrowUpRight size={14} /></div>
       {milestones.map((item, index) => {
         const Icon = item.icon
         const isActive = selectedId === item.id
@@ -193,7 +193,7 @@ function JourneyAtlas({ selectedId, onSelect, activeIndex }) {
       <div className="map-coord coord-a">BOARD: CE-01<br/>BUS: 32-BIT</div><div className="map-coord coord-b">ATLAS // 01</div>
       <div className="map-scale"><span>LOW SIGNAL</span><i/><i/><i/><i/><span>HIGH SIGNAL</span></div>
     </div>
-    <div className="map-footer"><span><span className="legend-dot"/> PERSONAL PATHWAY</span><span><span className="legend-line"/> TRANSFERABLE SKILLS</span><span className="map-foot-note">THE ROUTE CAN CHANGE AS I DO <Sparkles size={12}/></span></div>
+    <div className="map-footer"><span><span className="legend-dot"/> PERSONAL PATHWAY</span><span><span className="legend-line"/> PROGRESSION</span><span className="map-foot-note">THE ROUTE CAN CHANGE AS I DO <Sparkles size={12}/></span></div>
   </section>
 }
 
